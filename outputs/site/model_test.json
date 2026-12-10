@@ -1,0 +1,112 @@
+{
+  "seed": 1024,
+  "seasons": [
+    2021,
+    2022
+  ],
+  "n_train": 2107,
+  "n_test": 2107,
+  "alpha": 0.05,
+  "models": [
+    "quadratic",
+    "cubic",
+    "quad_dome"
+  ],
+  "winner": "quadratic",
+  "selection_rule": "most frequent pick() over 200 repeated 50/50 splits; ties to the simpler model",
+  "single_split_winner": "cubic",
+  "single_split": {
+    "rmse": {
+      "quadratic": 0.6599,
+      "cubic": 0.6598,
+      "quad_dome": 0.6592
+    },
+    "pmatrix_row_beaten_by_col": [
+      [
+        null,
+        0.005,
+        0.125
+      ],
+      [
+        0.995,
+        null,
+        0.188
+      ],
+      [
+        0.875,
+        0.812,
+        null
+      ]
+    ]
+  },
+  "repeated": {
+    "n_splits": 200,
+    "pick_counts": {
+      "quadratic": 129,
+      "cubic": 22,
+      "quad_dome": 49
+    },
+    "pick_share": {
+      "quadratic": 0.645,
+      "quad_dome": 0.245,
+      "cubic": 0.11
+    },
+    "lowest_rmse_share": {
+      "quad_dome": 0.74,
+      "cubic": 0.22,
+      "quadratic": 0.04
+    },
+    "summary": {
+      "rmse_quadratic": {
+        "count": 200.0,
+        "mean": 0.6413,
+        "std": 0.0221,
+        "min": 0.5807,
+        "25%": 0.6258,
+        "50%": 0.6406,
+        "75%": 0.6578,
+        "max": 0.693
+      },
+      "rmse_cubic": {
+        "count": 200.0,
+        "mean": 0.6412,
+        "std": 0.0222,
+        "min": 0.5807,
+        "25%": 0.6256,
+        "50%": 0.6404,
+        "75%": 0.6576,
+        "max": 0.693
+      },
+      "rmse_quad_dome": {
+        "count": 200.0,
+        "mean": 0.6409,
+        "std": 0.022,
+        "min": 0.5799,
+        "25%": 0.625,
+        "50%": 0.6407,
+        "75%": 0.6574,
+        "max": 0.6922
+      },
+      "p_cubic_beats_quad": {
+        "count": 200.0,
+        "mean": 0.352,
+        "std": 0.286,
+        "min": 0.002,
+        "25%": 0.12,
+        "50%": 0.275,
+        "75%": 0.525,
+        "max": 1.0
+      },
+      "p_dome_beats_quad": {
+        "count": 200.0,
+        "mean": 0.254,
+        "std": 0.254,
+        "min": 0.0,
+        "25%": 0.051,
+        "50%": 0.154,
+        "75%": 0.398,
+        "max": 1.0
+      }
+    }
+  }
+}

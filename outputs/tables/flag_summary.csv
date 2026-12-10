@@ -1,0 +1,12 @@
+,2021,2022,2023,2024,2025,2026,total
+is_blocked,13,12,6,12,10,3,56
+is_retained,25,34,27,22,15,13,136
+is_pos_td,1,0,0,1,0,0,2
+is_ret_td,10,7,10,9,17,4,57
+is_safety_against,0,2,2,0,0,0,4
+is_safety_for,1,0,0,0,0,0,1
+is_end_of_half,4,2,4,7,4,6,27
+is_replay,1,0,0,0,0,0,1
+is_playoff,109,94,89,73,109,0,474
+is_partial_season,0,0,0,0,0,1367,1367
+is_missing_punter_id,0,0,0,0,0,0,0

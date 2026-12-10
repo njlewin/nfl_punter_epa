@@ -1,0 +1,5 @@
+"Model test (5,4)",quadratic,cubic,quadratic_dome
+RMSE,0.8133,0.8132,0.8129
+quadratic,,39.6%,31.0%
+cubic,60.4%,,38.6%
+quadratic_dome,69.0%,61.4%,

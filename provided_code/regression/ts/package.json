@@ -1,0 +1,11 @@
+{
+  "name": "regression",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Linear / logistic regression (LinearRegTrain / LogisticRegTrain add-in compatible)",
+  "scripts": {
+    "test": "node tests/test_regression.ts",
+    "check": "node check_regression.ts",
+    "typecheck": "tsc --noEmit"
+  }
+}

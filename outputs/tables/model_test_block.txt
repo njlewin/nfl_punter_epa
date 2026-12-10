@@ -1,0 +1,6 @@
+seed=226  n_train=2240  n_test=2241
+Model test (5,4)         quadratic           cubic  quadratic_dome
+RMSE                        0.8133          0.8132          0.8129
+Row: quadratic                 ---           39.6%           31.0%
+Row: cubic                   60.4%             ---           38.6%
+Row: quadratic_dome           69.0%           61.4%             ---

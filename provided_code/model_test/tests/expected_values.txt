@@ -1,0 +1,23 @@
+# Golden expected values, taken from the CBS add-in sheets in
+# cbs_ba_catalog_sports_analytics.xlsx (BA_rmse_model_test, scoring_rule).
+#
+# --- BA_rmse_model_test (13 games, 3 models), BA.RMSE + BA.Model_test ---
+# RMSE per model:
+#   Model1 = 1.148608063894804
+#   Model2 = 0.5249805367556967
+#   Model3 = 0.6395554590818106
+# p-value matrix P[i,j] = one-sided p that model j beats model i:
+#   P[0,1]=0.0029068761865103762  P[0,2]=0.0005757845183623969
+#   P[1,0]=0.9970931238134897     P[1,2]=0.7746446192057872
+#   P[2,0]=0.9994242154816376     P[2,1]=0.22535538079421286
+#
+# --- scoring_rule (9 games, 2 models, 3 categories), Brier / rule=0 ---
+# Average Brier score:
+#   Model1 = 0.3720927536033113
+#   Model2 = 0.6419753086419754
+# score-test matrix:
+#   P[0,1]=0.9945357361481411     (p that Model2 beats Model1)
+#   P[1,0]=0.005464263851858905   (p that Model1 beats Model2)
+#
+# --- tengame (10 games, 2 models), from session_04_notes.tex Table tab:tengame ---
+# RMSE_A=0.4682  RMSE_B=0.4050   z=1.91   p(t9)=4.4%   reverse=95.6%

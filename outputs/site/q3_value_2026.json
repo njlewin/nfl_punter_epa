@@ -1,0 +1,18 @@
+{
+  "window": "2026 weeks 1\u201312 (partial season)",
+  "seasons": [
+    2026
+  ],
+  "partial_season": true,
+  "min_punts": 20,
+  "n_punters": 32,
+  "unit": "punters",
+  "smallest_sample": 27,
+  "lg_65": 3.5,
+  "baseline": "average 2021\u201325 punt from the same field position",
+  "n_clear": 6,
+  "n_below": 0,
+  "median_se_65": 5.1,
+  "headline": "Stout, Cooke, Dickson lead 2026 so far, but only 6 of 32 are clearly above the baseline",
+  "subtitle": "Punt EPA \u00d7 65 per punter. 2026 weeks 1\u201312 (partial season). n = 32 punters with \u2265 20 punts (smallest sample 27). Dot = season-to-date value; bar = 95% CI from the punt-to-punt spread."
+}

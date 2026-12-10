@@ -1,0 +1,336 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data presentation — good practices (before → after)</title>
+<style>
+body{margin:0;background:#f1f5f9;color:#0f172a;font:15px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:26px 22px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:#64748b;margin:0 0 20px}
+h2{font-size:18px;margin:28px 0 10px;border-bottom:1px solid #e2e8f0;padding-bottom:6px}
+h3{font-size:15px;margin:16px 0 8px;color:#334155}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:760px){.pair{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;margin-bottom:10px}
+.bad{background:rgba(245,158,11,.16);color:#b45309;border:1px solid rgba(245,158,11,.5)}
+.good{background:rgba(34,197,94,.16);color:#15803d;border:1px solid rgba(34,197,94,.5)}
+.fixes{background:#eef2ff;border:1px solid #e2e8f0;border-radius:10px;padding:12px 16px;margin-top:12px}
+.fixes b{color:#1e3a8a}
+ul{margin:6px 0 0;padding-left:20px}li{margin:3px 0}
+svg{width:100%;height:auto;display:block}
+/* short table demo */
+.t-bad td,.t-bad th{border:1px solid #cbd5e1;padding:2px 4px;text-align:left}
+.t-good{width:100%;border-collapse:collapse}
+.t-good th,.t-good td{border-bottom:1px solid #e2e8f0;padding:7px 10px}
+.t-good thead th{border-bottom:2px solid #94a3b8;font-weight:700}
+.t-good .num{text-align:right;font-variant-numeric:tabular-nums}
+.t-good .agg{background:#eef2ff;font-weight:700}
+.cap{font-size:12.5px;color:#475569;margin:0 0 8px}
+.cap-bad{font-size:10px;color:#94a3b8;margin-top:6px}
+/* long / scrollable table demo */
+.scrollbox{max-height:250px;overflow:auto;border:1px solid #e2e8f0;border-radius:8px}
+.t-tall{width:100%;border-collapse:collapse}
+.t-tall td,.t-tall th{padding:15px 12px;border-bottom:1px solid #eef2f7;text-align:left;white-space:nowrap}
+.t-tall thead th{background:#fff;font-weight:700} /* NOT sticky — scrolls away */
+.t-compact{width:100%;border-collapse:collapse}
+.t-compact td,.t-compact th{padding:4px 10px;border-bottom:1px solid #eef2f7;white-space:nowrap}
+.t-compact thead th{position:sticky;top:0;z-index:2;background:#f1f5f9;border-bottom:2px solid #94a3b8;cursor:pointer;text-align:left;user-select:none}
+.t-compact tr.agg td{background:#eef2ff;font-weight:700;position:sticky;top:29px;z-index:1}
+.t-compact th.num,.t-compact td.num{text-align:right;font-variant-numeric:tabular-nums}
+.t-compact tbody tr:hover{background:#f8fafc}
+.ind{color:#2563eb;font-size:11px}
+#scTip{position:fixed;display:none;background:#0f172a;color:#fff;padding:6px 9px;border-radius:7px;font-size:12.5px;pointer-events:none;z-index:50;box-shadow:0 4px 14px rgba(0,0,0,.25);line-height:1.35}
+svg circle{transition:r .1s}
+/* navigation mock */
+.navmock{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tabm{font-size:12px;border:1px solid #e2e8f0;border-radius:7px;padding:4px 10px;background:#fff;color:#334155}
+.tabm.active{background:#2563eb;color:#fff;border-color:#2563eb;font-weight:600}
+.stackmock{max-height:150px;overflow:auto;border:1px dashed #cbd5e1;border-radius:8px;padding:8px;background:#fff}
+.stackmock div{border-bottom:1px solid #eef2f7;padding:10px 4px;color:#64748b;font-size:13px}
+.checklist{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 18px}
+code{background:#eef2ff;border:1px solid #e2e8f0;border-radius:5px;padding:1px 5px;font-size:13px}
+</style></head><body>
+<div class="wrap">
+  <h1>Data presentation — good practices</h1>
+  <p class="sub">Common mistakes in tables, figures, and navigation (left) and their fixes (right). General guidance for presenting data clearly on a website or a slide.</p>
+
+  <h2>Charts</h2>
+  <h3>Precision, readable text, and no overlap</h3>
+  <div class="pair">
+    <div class="panel"><span class="tag bad">Before — poor</span>
+      <svg viewBox="0 0 380 235" xmlns="http://www.w3.org/2000/svg" font-family="system-ui">
+        <text x="55" y="16" font-size="8" fill="#334155">Conversion rate by team</text>
+        <line x1="55" y1="30" x2="55" y2="210" stroke="#94a3b8"/><line x1="55" y1="210" x2="365" y2="210" stroke="#94a3b8"/>
+        <g font-size="7" fill="#94a3b8" text-anchor="end"><text x="52" y="213">0.0000</text><text x="52" y="168">0.2000</text><text x="52" y="123">0.4000</text><text x="52" y="78">0.6000</text><text x="52" y="33">0.8000</text></g>
+        <g fill="#2563eb"><rect x="67" y="57" width="38" height="153"/><rect x="129" y="86" width="38" height="124"/><rect x="191" y="118" width="38" height="92"/><rect x="253" y="136" width="38" height="74"/><rect x="315" y="161" width="38" height="49"/></g>
+        <g font-size="7" fill="#64748b" text-anchor="middle"><text x="86" y="221">BRA</text><text x="148" y="221">ARG</text><text x="210" y="221">FRA</text><text x="272" y="221">ENG</text><text x="334" y="221">ESP</text></g>
+        <g><rect x="175" y="58" width="130" height="22" fill="#ffffff" stroke="#cbd5e1"/><rect x="181" y="65" width="9" height="9" fill="#2563eb"/><text x="194" y="73" font-size="9" fill="#334155">conversion rate</text></g>
+        <text x="210" y="120" font-size="8" fill="#94a3b8" text-anchor="middle">goals / shots, 2025</text>
+      </svg>
+    </div>
+    <div class="panel"><span class="tag good">After — good</span>
+      <svg viewBox="0 0 380 270" xmlns="http://www.w3.org/2000/svg" font-family="system-ui">
+        <text x="18" y="124" font-size="13" fill="#475569" text-anchor="middle" transform="rotate(-90 18 124)">Conversion rate</text>
+        <line x1="55" y1="34" x2="55" y2="214" stroke="#94a3b8"/><line x1="55" y1="214" x2="365" y2="214" stroke="#94a3b8"/>
+        <g font-size="13" fill="#475569" text-anchor="end"><text x="49" y="218">0%</text><text x="49" y="173">20%</text><text x="49" y="128">40%</text><text x="49" y="83">60%</text><text x="49" y="38">80%</text></g>
+        <g stroke="#e2e8f0"><line x1="55" y1="169" x2="365" y2="169"/><line x1="55" y1="124" x2="365" y2="124"/><line x1="55" y1="79" x2="365" y2="79"/><line x1="55" y1="34" x2="365" y2="34"/></g>
+        <g fill="#2563eb"><rect x="67" y="61" width="38" height="153"/><rect x="129" y="90" width="38" height="124"/><rect x="191" y="122" width="38" height="92"/><rect x="253" y="140" width="38" height="74"/><rect x="315" y="165" width="38" height="49"/></g>
+        <g font-size="13" fill="#334155" text-anchor="middle"><text x="86" y="230">BRA</text><text x="148" y="230">ARG</text><text x="210" y="230">FRA</text><text x="272" y="230">ENG</text><text x="334" y="230">ESP</text></g>
+        <text x="210" y="248" font-size="13" fill="#475569" text-anchor="middle">Team</text>
+        <text x="55" y="264" font-size="12.5" fill="#475569">Shot conversion rate (goals ÷ shots), 2025 season.</text>
+      </svg>
+    </div>
+  </div>
+  <div class="fixes"><b>Fixes:</b>
+    <ul>
+      <li><b>Tick precision:</b> <code>0.0000</code> &rarr; <code>0%</code>/<code>20%</code>… — show only the digits that carry meaning, and use % for a rate.</li>
+      <li><b>Readable text:</b> tiny 7px axis/title text &rarr; 13–15px, legible when projected on a slide.</li>
+      <li><b>No overlap:</b> move the legend/caption <i>off</i> the bars — above the plot or below the axis, never on top of the data.</li>
+      <li><b>Light gridlines</b> help read values without clutter.</li>
+      <li><b>Title the axes:</b> the value axis gets a <i>vertical</i> title ("Conversion rate") and the category axis is labeled ("Team"). A figure title is optional — a slide or section heading often supplies it.</li>
+    </ul>
+  </div>
+
+  <h3>Start the axis at zero</h3>
+  <div class="pair">
+    <div class="panel"><span class="tag bad">Before — poor (truncated axis)</span>
+      <svg viewBox="0 0 380 248" xmlns="http://www.w3.org/2000/svg" font-family="system-ui">
+        <text x="18" y="120" font-size="12" fill="#475569" text-anchor="middle" transform="rotate(-90 18 120)">Conversion rate</text>
+        <line x1="55" y1="30" x2="55" y2="210" stroke="#94a3b8"/><line x1="55" y1="210" x2="365" y2="210" stroke="#94a3b8"/>
+        <g font-size="12" fill="#475569" text-anchor="end"><text x="49" y="213">20%</text><text x="49" y="141">40%</text><text x="49" y="69">60%</text></g>
+        <g fill="#dc2626"><rect x="67" y="37" width="38" height="173"/><rect x="129" y="84" width="38" height="126"/><rect x="191" y="134" width="38" height="76"/><rect x="253" y="163" width="38" height="47"/><rect x="315" y="203" width="38" height="7"/></g>
+        <g font-size="12" fill="#334155" text-anchor="middle"><text x="86" y="224">BRA</text><text x="148" y="224">ARG</text><text x="210" y="224">FRA</text><text x="272" y="224">ENG</text><text x="334" y="224">ESP</text></g>
+        <text x="210" y="240" font-size="12" fill="#475569" text-anchor="middle">Team</text>
+      </svg>
+    </div>
+    <div class="panel"><span class="tag good">After — good (axis from 0)</span>
+      <svg viewBox="0 0 380 248" xmlns="http://www.w3.org/2000/svg" font-family="system-ui">
+        <text x="18" y="120" font-size="12" fill="#475569" text-anchor="middle" transform="rotate(-90 18 120)">Conversion rate</text>
+        <line x1="55" y1="30" x2="55" y2="210" stroke="#94a3b8"/><line x1="55" y1="210" x2="365" y2="210" stroke="#94a3b8"/>
+        <g font-size="12" fill="#475569" text-anchor="end"><text x="49" y="213">0%</text><text x="49" y="168">20%</text><text x="49" y="123">40%</text><text x="49" y="78">60%</text><text x="49" y="33">80%</text></g>
+        <g fill="#2563eb"><rect x="67" y="57" width="38" height="153"/><rect x="129" y="86" width="38" height="124"/><rect x="191" y="118" width="38" height="92"/><rect x="253" y="136" width="38" height="74"/><rect x="315" y="161" width="38" height="49"/></g>
+        <g font-size="12" fill="#334155" text-anchor="middle"><text x="86" y="224">BRA</text><text x="148" y="224">ARG</text><text x="210" y="224">FRA</text><text x="272" y="224">ENG</text><text x="334" y="224">ESP</text></g>
+        <text x="210" y="240" font-size="12" fill="#475569" text-anchor="middle">Team</text>
+      </svg>
+    </div>
+  </div>
+  <div class="fixes"><b>Fixes:</b>
+    <ul>
+      <li><b>Bar charts most often should start at zero</b> — the bar length encodes the value, so a truncated baseline (here 20%) exaggerates differences and misleads (ESP looks near-empty but is really 22%). Line and scatter plots may use a focused, non-zero range.</li>
+      <li><b>More figure tips:</b> order bars by value (not alphabetically) when ranking matters; label units; avoid 3-D and many-slice pie charts (a sorted bar chart is clearer); limit the palette and don't rely on color alone.</li>
+    </ul>
+  </div>
+
+  <h3>Round, evenly spaced tick marks</h3>
+  <div class="pair">
+    <div class="panel"><span class="tag bad">Before — poor (uneven tick spacing)</span>
+      <svg viewBox="0 0 380 250" xmlns="http://www.w3.org/2000/svg" font-family="system-ui">
+        <text x="15" y="120" font-size="12" fill="#475569" text-anchor="middle" transform="rotate(-90 15 120)">Actual margin</text>
+        <line x1="55" y1="30" x2="55" y2="210" stroke="#94a3b8"/><line x1="55" y1="210" x2="360" y2="210" stroke="#94a3b8"/>
+        <line x1="55" y1="210" x2="360" y2="30" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+        <g stroke="#94a3b8"><line x1="51" y1="40" x2="55" y2="40"/><line x1="51" y1="100" x2="55" y2="100"/><line x1="51" y1="120" x2="55" y2="120"/><line x1="51" y1="180" x2="55" y2="180"/><line x1="51" y1="200" x2="55" y2="200"/><line x1="72" y1="210" x2="72" y2="214"/><line x1="106" y1="210" x2="106" y2="214"/><line x1="207" y1="210" x2="207" y2="214"/><line x1="241" y1="210" x2="241" y2="214"/><line x1="343" y1="210" x2="343" y2="214"/></g>
+        <g font-size="12" fill="#475569" text-anchor="end"><text x="47" y="44">4</text><text x="47" y="104">1</text><text x="47" y="124">0</text><text x="47" y="184">-3</text><text x="47" y="204">-4</text></g>
+        <g font-size="12" fill="#475569" text-anchor="middle"><text x="72" y="226">-4</text><text x="106" y="226">-3</text><text x="207" y="226">0</text><text x="241" y="226">1</text><text x="343" y="226">4</text></g>
+        <g fill="#0f172a"><circle cx="89" cy="180" r="4"/><circle cx="140" cy="150" r="4"/><circle cx="174" cy="144" r="4"/><circle cx="207" cy="114" r="4"/><circle cx="241" cy="104" r="4"/><circle cx="275" cy="88" r="4"/><circle cx="309" cy="62" r="4"/><circle cx="336" cy="56" r="4"/></g>
+        <text x="207" y="242" font-size="12" fill="#475569" text-anchor="middle">Predicted margin</text>
+      </svg>
+    </div>
+    <div class="panel"><span class="tag good">After — good (even, round ticks)</span>
+      <svg viewBox="0 0 380 250" xmlns="http://www.w3.org/2000/svg" font-family="system-ui">
+        <text x="15" y="120" font-size="12" fill="#475569" text-anchor="middle" transform="rotate(-90 15 120)">Actual margin</text>
+        <g stroke="#eef2f7"><line x1="55" y1="200" x2="360" y2="200"/><line x1="55" y1="160" x2="360" y2="160"/><line x1="55" y1="120" x2="360" y2="120"/><line x1="55" y1="80" x2="360" y2="80"/><line x1="55" y1="40" x2="360" y2="40"/></g>
+        <line x1="55" y1="30" x2="55" y2="210" stroke="#94a3b8"/><line x1="55" y1="210" x2="360" y2="210" stroke="#94a3b8"/>
+        <line x1="55" y1="210" x2="360" y2="30" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+        <g stroke="#94a3b8"><line x1="51" y1="200" x2="55" y2="200"/><line x1="51" y1="160" x2="55" y2="160"/><line x1="51" y1="120" x2="55" y2="120"/><line x1="51" y1="80" x2="55" y2="80"/><line x1="51" y1="40" x2="55" y2="40"/><line x1="72" y1="210" x2="72" y2="214"/><line x1="140" y1="210" x2="140" y2="214"/><line x1="207" y1="210" x2="207" y2="214"/><line x1="275" y1="210" x2="275" y2="214"/><line x1="343" y1="210" x2="343" y2="214"/></g>
+        <g font-size="12" fill="#475569" text-anchor="end"><text x="47" y="204">-4</text><text x="47" y="164">-2</text><text x="47" y="124">0</text><text x="47" y="84">2</text><text x="47" y="44">4</text></g>
+        <g font-size="12" fill="#475569" text-anchor="middle"><text x="72" y="226">-4</text><text x="140" y="226">-2</text><text x="207" y="226">0</text><text x="275" y="226">2</text><text x="343" y="226">4</text></g>
+        <g fill="#0f172a"><circle cx="89" cy="180" r="4"/><circle cx="140" cy="150" r="4"/><circle cx="174" cy="144" r="4"/><circle cx="207" cy="114" r="4"/><circle cx="241" cy="104" r="4"/><circle cx="275" cy="88" r="4"/><circle cx="309" cy="62" r="4"/><circle cx="336" cy="56" r="4"/></g>
+        <text x="207" y="242" font-size="12" fill="#475569" text-anchor="middle">Predicted margin</text>
+      </svg>
+    </div>
+  </div>
+  <div class="fixes"><b>Fixes:</b>
+    <ul>
+      <li><b>Space ticks evenly at round numbers</b> — a constant step like <code>-4, -2, 0, 2, 4</code> (or <code>0, 25, 50, 75, 100</code>), not unevenly spaced or arbitrary values like <code>-3, 1, 4</code>. Let the axis range extend a little so ticks land on clean, evenly spaced values.</li>
+      <li><b>Use an intuitive step</b> (1, 2, 2.5, 5, 10, or a power of ten), and keep it the same on both axes when they share a scale.</li>
+      <li><b>Label 0</b> when the range crosses it — it anchors the reader.</li>
+    </ul>
+  </div>
+
+  <h2>Scatter / line charts (interactivity)</h2>
+  <div class="pair">
+    <div class="panel"><span class="tag bad">Before — poor</span>
+      <svg id="scBad" viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg" font-family="system-ui">
+        <line x1="55" y1="30" x2="55" y2="200" stroke="#94a3b8"/><line x1="55" y1="200" x2="360" y2="200" stroke="#94a3b8"/>
+        <g font-size="7" fill="#94a3b8"><text x="52" y="203" text-anchor="end">0</text><text x="52" y="160" text-anchor="end">2</text><text x="52" y="118" text-anchor="end">4</text><text x="52" y="75" text-anchor="end">6</text><text x="52" y="33" text-anchor="end">8</text><text x="60" y="210" text-anchor="middle">2</text><text x="178" y="210" text-anchor="middle">3</text><text x="296" y="210" text-anchor="middle">4</text></g>
+        <g id="scBadPts"></g>
+        <rect x="140" y="70" width="122" height="34" fill="#ffffff" stroke="#cbd5e1"/><g font-size="8" fill="#334155"><circle cx="150" cy="80" r="4" fill="#16a34a"/><text x="158" y="83">Beating xG</text><circle cx="150" cy="95" r="4" fill="#64748b"/><text x="158" y="98">Below xG</text></g>
+      </svg>
+      <div class="cap-bad">no axis titles; no tooltip; legend sits on the points</div>
+    </div>
+    <div class="panel"><span class="tag good">After — good</span>
+      <div class="row" style="gap:8px;margin-bottom:6px"><label class="cap" style="margin:0">Filter data:</label>
+        <select id="scFilter"><option value="all">All players</option><option value="over">Beating xG</option><option value="under">Below xG</option></select></div>
+      <svg id="scGood" viewBox="0 0 380 232" xmlns="http://www.w3.org/2000/svg" font-family="system-ui">
+        <text x="20" y="115" font-size="12" fill="#475569" text-anchor="middle" transform="rotate(-90 20 115)">Goals</text>
+        <line x1="55" y1="30" x2="55" y2="200" stroke="#94a3b8"/><line x1="55" y1="200" x2="360" y2="200" stroke="#94a3b8"/>
+        <g stroke="#eef2f7"><line x1="55" y1="157" x2="360" y2="157"/><line x1="55" y1="115" x2="360" y2="115"/><line x1="55" y1="72" x2="360" y2="72"/><line x1="55" y1="30" x2="360" y2="30"/></g>
+        <g font-size="12" fill="#475569"><text x="50" y="204" text-anchor="end">0</text><text x="50" y="161" text-anchor="end">2</text><text x="50" y="119" text-anchor="end">4</text><text x="50" y="76" text-anchor="end">6</text><text x="50" y="34" text-anchor="end">8</text><text x="60" y="214" text-anchor="middle">2</text><text x="178" y="214" text-anchor="middle">3</text><text x="296" y="214" text-anchor="middle">4</text></g>
+        <text x="207" y="228" font-size="12" fill="#475569" text-anchor="middle">Expected goals (xG)</text>
+        <g id="scGoodPts"></g>
+        <g font-size="11" fill="#334155"><circle cx="72" cy="42" r="4" fill="#16a34a"/><text x="80" y="45">Beating xG</text><circle cx="162" cy="42" r="4" fill="#64748b"/><text x="170" y="45">Below xG</text></g>
+      </svg>
+      <div class="cap">Hover a point for details. Green = goals above xG.</div>
+    </div>
+  </div>
+  <div class="fixes"><b>Fixes:</b>
+    <ul>
+      <li><b>Legend off the data</b> — in an empty corner, not covering the points.</li>
+      <li><b>Tooltip on hover</b> gives exact values (player, xG, goals, difference) without cluttering the chart.</li>
+      <li><b>A filter control</b> lets users focus on a subset (here over/under xG).</li>
+      <li><b>Always give both axes a title</b> (with units). The y-axis title runs <i>vertically</i> alongside the axis, not as a heading on top. A separate figure title is often unnecessary — a slide or section heading usually supplies it.</li>
+      <li>Readable axis labels; for scatter/line a focused (non-zero) range is fine.</li>
+    </ul>
+  </div>
+
+  <h2>Tables</h2>
+  <div class="pair">
+    <div class="panel"><span class="tag bad">Before — poor</span>
+      <table class="t-bad">
+        <tr><th>Team</th><th>GP</th><th>Goals</th><th>xG</th><th>Diff</th></tr>
+        <tr><td>Brazil</td><td>5</td><td>11</td><td>8.42</td><td>2.58</td></tr>
+        <tr><td>Argentina</td><td>5</td><td>9</td><td>9.13</td><td>-0.13</td></tr>
+        <tr><td>France</td><td>4</td><td>7</td><td>6.2</td><td>0.8</td></tr>
+        <tr><td>England</td><td>5</td><td>6</td><td>7.05</td><td>-1.05</td></tr>
+        <tr><td>Spain</td><td>4</td><td>8</td><td>5.9</td><td>2.1</td></tr>
+        <tr><td>Average</td><td>4.6</td><td>8.2</td><td>7.34</td><td>0.86</td></tr>
+      </table>
+      <div class="cap-bad">goals and xg</div>
+    </div>
+    <div class="panel"><span class="tag good">After — good</span>
+      <p class="cap">Goals vs. expected goals (xG), 2025 — averages in the top row.</p>
+      <table class="t-good">
+        <thead><tr><th>Team</th><th class="num">GP</th><th class="num">Goals</th><th class="num">xG</th><th class="num">Goals − xG</th></tr></thead>
+        <tbody>
+          <tr class="agg"><td>Average</td><td class="num">4.6</td><td class="num">8.2</td><td class="num">7.34</td><td class="num">+0.86</td></tr>
+          <tr><td>Brazil</td><td class="num">5</td><td class="num">11</td><td class="num">8.42</td><td class="num">+2.58</td></tr>
+          <tr><td>Argentina</td><td class="num">5</td><td class="num">9</td><td class="num">9.13</td><td class="num">−0.13</td></tr>
+          <tr><td>France</td><td class="num">4</td><td class="num">7</td><td class="num">6.20</td><td class="num">+0.80</td></tr>
+          <tr><td>England</td><td class="num">5</td><td class="num">6</td><td class="num">7.05</td><td class="num">−1.05</td></tr>
+          <tr><td>Spain</td><td class="num">4</td><td class="num">8</td><td class="num">5.90</td><td class="num">+2.10</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="fixes"><b>Fixes:</b>
+    <ul>
+      <li><b>Right-align numbers</b> and align decimals (tabular figures); keep text (Team) left-aligned.</li>
+      <li><b>Consistent decimals:</b> <code>6.2</code>/<code>5.9</code> &rarr; <code>6.20</code>/<code>5.90</code>.</li>
+      <li><b>Averages/totals at the TOP</b> (highlighted), not buried at the bottom.</li>
+      <li><b>Sensible widths</b> and padding; clear caption above; unambiguous labels (<code>Goals − xG</code>, not <code>Diff</code>).</li>
+      <li><b>More table tips:</b> put shared units in the header (not every cell); drop columns that are constant; use thousands separators for big numbers; light zebra/hover beats heavy borders.</li>
+    </ul>
+  </div>
+
+  <h2>Long / scrollable tables</h2>
+  <p class="cap">Scroll each table. Left: tall rows, the header scrolls out of view, columns aren't sortable. Right: compact rows, a <b>sticky header</b>, and <b>click a column to sort</b>.</p>
+  <div class="pair">
+    <div class="panel"><span class="tag bad">Before — poor</span>
+      <div class="scrollbox"><table class="t-tall" id="tbad"><thead><tr><th>Player</th><th>Team</th><th>Min</th><th>Goals</th><th>xG</th><th>Shots</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="panel"><span class="tag good">After — good</span>
+      <div class="scrollbox"><table class="t-compact sortable" id="tgood"><thead><tr><th>Player <span class="ind"></span></th><th>Team <span class="ind"></span></th><th class="num" data-type="num">Min <span class="ind"></span></th><th class="num" data-type="num">Goals <span class="ind"></span></th><th class="num" data-type="num">xG <span class="ind"></span></th><th class="num" data-type="num">Shots <span class="ind"></span></th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+  <div class="fixes"><b>Fixes:</b>
+    <ul>
+      <li><b>Compact rows</b> so more data is visible without endless scrolling.</li>
+      <li><b>Sticky header</b> (<code>position: sticky; top: 0</code>) so column names stay visible while you scroll.</li>
+      <li><b>Sortable columns</b> — click a header to rank; add a ▲/▼ indicator for the active sort.</li>
+      <li>For very long tables, also consider pagination or search, and tooltips on abbreviated headers.</li>
+    </ul>
+  </div>
+
+  <h2>Navigation</h2>
+  <div class="pair">
+    <div class="panel"><span class="tag bad">Before — poor</span>
+      <div class="stackmock"><div>Overview</div><div>Standings</div><div>Shot map</div><div>Schedule</div><div>Leaderboards</div><div>About</div></div>
+      <ul>
+        <li>Everything stacked on <b>one very long vertical scroll</b> (or a wide horizontal scroll) — users hunt for content.</li>
+        <li>No clear sense of <b>where you are</b> or what sections exist.</li>
+        <li>Changing a view <b>resets your filters</b> (team, week, season) — you re-select every time.</li>
+        <li>Related views are far apart, so comparing them means scrolling back and forth.</li>
+      </ul>
+    </div>
+    <div class="panel"><span class="tag good">After — good</span>
+      <div class="navmock"><span class="tabm active">Overview</span><span class="tabm">Standings</span><span class="tabm">Shot map</span><span class="tabm">Schedule</span></div>
+      <ul>
+        <li><b>Tabs (and sub-tabs)</b> jump straight to a view — little or no scrolling; one active tab shows where you are.</li>
+        <li><b>Persist filter selections</b> across tabs where it makes sense (keep the chosen team/week when switching views), so users don't re-enter them.</li>
+        <li>Put related views <b>side by side or one tab-click apart</b> for easy comparison.</li>
+        <li>Keep the nav (and long-table headers) <b>sticky</b> so controls are always reachable.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="fixes"><b>Rules of thumb:</b>
+    <ul>
+      <li>Prefer <b>tabs/sub-tabs over long scrolls</b> once you have more than a couple of distinct views.</li>
+      <li><b>Remember state</b> (filters, selected item, sort) as the user moves around — but reset it when it would be misleading in a new context.</li>
+      <li>Minimize clicks <i>and</i> scrolling to reach any piece of information; show the most important view first.</li>
+    </ul>
+  </div>
+
+  <h2>Quick checklist</h2>
+  <div class="checklist"><ul>
+    <li>Axis/label text large enough to read on a projected slide.</li>
+    <li>Both axes have titles (with units); the y-axis title is vertical, alongside the axis. A figure title is optional — a slide/section heading often supplies it.</li>
+    <li>Only as many decimals as carry meaning; consistent within a column; use % for rates.</li>
+    <li>Captions/legends never overlap the data; bar-chart axes start at zero.</li>
+    <li>Tick marks evenly spaced at round numbers (e.g. 0, 2, 4 or 0, 25, 50, 75, 100), not uneven or awkward values.</li>
+    <li>Numbers right- and decimal-aligned; text left-aligned; averages/totals at the top.</li>
+    <li>Long tables: compact rows, sticky headers, sortable columns (and pagination/search if huge).</li>
+    <li>Navigate with tabs/sub-tabs, not long scrolls; persist filter selections across views.</li>
+    <li>Add hover tooltips and interactivity where they help.</li>
+  </ul></div>
+</div>
+<div id="scTip"></div>
+<script>
+const PLAYERS=[
+ ['Mbappé','FRA',441,7,4.05,26],['Haaland','NOR',360,7,4.32,18],['Messi','ARG',320,6,4.01,24],
+ ['Kane','ENG',443,6,3.42,19],['Vinícius','BRA',441,4,4.04,17],['Sarr','SEN',366,4,3.69,17],
+ ['Ronaldo','POR',441,3,3.30,18],['Oyarzabal','ESP',390,4,3.06,19],['Olmo','ESP',300,3,2.80,14],
+ ['Gakpo','NED',372,3,2.55,15],['Wirtz','GER',410,2,2.90,16],['Nkunku','FRA',280,2,2.10,12],
+ ['Musiala','GER',395,3,2.75,18],['Álvarez','ARG',420,5,3.60,21],['Bellingham','ENG',450,4,3.10,20],
+ ['Yamal','ESP',360,2,2.40,13]
+];
+const mean=i=>PLAYERS.reduce((a,p)=>a+p[i],0)/PLAYERS.length;
+const rowHtml=(p,compact)=>`<tr><td>${p[0]}</td><td>${p[1]}</td><td class="${compact?'num':''}">${p[2]}</td><td class="${compact?'num':''}">${p[3]}</td><td class="${compact?'num':''}">${p[4].toFixed(2)}</td><td class="${compact?'num':''}">${p[5]}</td></tr>`;
+document.querySelector('#tbad tbody').innerHTML=PLAYERS.map(p=>rowHtml(p,false)).join('');
+document.querySelector('#tgood tbody').innerHTML=`<tr class="agg"><td>Average</td><td>—</td><td class="num">${mean(2).toFixed(0)}</td><td class="num">${mean(3).toFixed(1)}</td><td class="num">${mean(4).toFixed(2)}</td><td class="num">${mean(5).toFixed(1)}</td></tr>`+PLAYERS.map(p=>rowHtml(p,true)).join('');
+// sortable columns; the Average row stays pinned at the top
+document.querySelectorAll('table.sortable').forEach(tbl=>{
+ const ths=[...tbl.querySelectorAll('thead th')];
+ ths.forEach((th,idx)=>th.addEventListener('click',()=>{
+   const tb=tbl.querySelector('tbody'), all=[...tb.rows], num=th.dataset.type==='num';
+   const agg=all.filter(r=>r.classList.contains('agg')), data=all.filter(r=>!r.classList.contains('agg'));
+   const asc=th.dataset.dir!=='asc'; ths.forEach(h=>{h.dataset.dir='';const i=h.querySelector('.ind');if(i)i.textContent='';});
+   th.dataset.dir=asc?'asc':'desc';
+   data.sort((a,b)=>{let x=a.cells[idx].textContent.trim(),y=b.cells[idx].textContent.trim();if(num){x=parseFloat(x);y=parseFloat(y);}return x<y?(asc?-1:1):x>y?(asc?1:-1):0;});
+   [...agg,...data].forEach(r=>tb.appendChild(r));
+   const ind=th.querySelector('.ind');if(ind)ind.textContent=asc?'▲':'▼';
+ }));
+});
+// scatter with hover tooltip + filter
+const px=xg=>60+(xg-2.0)/2.5*295, py=g=>200-g/8*170;
+let scMode='all'; const scPass=p=>scMode==='all'||(scMode==='over'&&p[3]>p[4])||(scMode==='under'&&p[3]<=p[4]);
+function drawPts(gid,interactive,filtered){const list=filtered?PLAYERS.filter(scPass):PLAYERS;const g=document.getElementById(gid);
+ g.innerHTML=list.map(p=>{const over=p[3]>p[4],i=PLAYERS.indexOf(p);return `<circle cx="${px(p[4]).toFixed(1)}" cy="${py(p[3]).toFixed(1)}" r="5" fill="${over?'#16a34a':'#64748b'}" data-i="${i}"/>`;}).join('');
+ if(interactive)[...g.querySelectorAll('circle')].forEach(c=>{c.style.cursor='pointer';c.addEventListener('mousemove',ev=>showTip(ev,+c.dataset.i));c.addEventListener('mouseleave',hideTip);});}
+function showTip(ev,i){const p=PLAYERS[i],d=p[3]-p[4],t=document.getElementById('scTip');
+ t.innerHTML=`<b>${p[0]}</b> (${p[1]})<br>xG ${p[4].toFixed(2)} · Goals ${p[3]} · ${d>=0?'+':''}${d.toFixed(2)} vs xG`;
+ t.style.display='block';t.style.left=(ev.clientX+14)+'px';t.style.top=(ev.clientY+14)+'px';}
+function hideTip(){document.getElementById('scTip').style.display='none';}
+const sf=document.getElementById('scFilter'); if(sf)sf.addEventListener('change',e=>{scMode=e.target.value;drawPts('scGoodPts',true,true);});
+drawPts('scBadPts',false,false); drawPts('scGoodPts',true,true);
+</script>
+</body></html>

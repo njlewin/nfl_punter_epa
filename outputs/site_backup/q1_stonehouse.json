@@ -1,0 +1,151 @@
+{
+  "season": 2024,
+  "punter_player_id": "00-0037607",
+  "min_punts": 30,
+  "n_qualified": 30,
+  "summary": "In 2024 Ryan Stonehouse ranked 3 of 30 qualified punters in gross average (50.6 yds) but 30 of 30 in net average (38.6 yds) and 30 of 30 in punt EPA (-0.17 points per punt, -12.69 over the season).",
+  "ranks": {
+    "gross_avg": {
+      "value_yds": 50.6,
+      "rank": 3
+    },
+    "net_avg": {
+      "value_yds": 38.6,
+      "rank": 30
+    },
+    "punt_epa": {
+      "value": -0.17,
+      "rank": 30
+    },
+    "punt_epa_total": -12.69
+  },
+  "outcomes": [
+    {
+      "outcome": "blocked",
+      "stonehouse": {
+        "n": 2,
+        "share_pct": 2.7,
+        "mean_epa": -3.67,
+        "total_epa": -7.33
+      },
+      "league": {
+        "n": 12,
+        "share_pct": 0.6,
+        "mean_epa": -3.4,
+        "total_epa": -40.75
+      },
+      "excess_epa": -5.81
+    },
+    {
+      "outcome": "return TD",
+      "stonehouse": {
+        "n": 1,
+        "share_pct": 1.3,
+        "mean_epa": -4.98,
+        "total_epa": -4.98
+      },
+      "league": {
+        "n": 6,
+        "share_pct": 0.3,
+        "mean_epa": -4.61,
+        "total_epa": -27.65
+      },
+      "excess_epa": -3.95
+    },
+    {
+      "outcome": "touchback",
+      "stonehouse": {
+        "n": 7,
+        "share_pct": 9.3,
+        "mean_epa": -0.07,
+        "total_epa": -0.47
+      },
+      "league": {
+        "n": 153,
+        "share_pct": 7.6,
+        "mean_epa": -0.11,
+        "total_epa": -17.11
+      },
+      "excess_epa": 0.17
+    },
+    {
+      "outcome": "fair catch",
+      "stonehouse": {
+        "n": 9,
+        "share_pct": 12.0,
+        "mean_epa": 0.45,
+        "total_epa": 4.06
+      },
+      "league": {
+        "n": 562,
+        "share_pct": 27.9,
+        "mean_epa": 0.16,
+        "total_epa": 92.56
+      },
+      "excess_epa": 0.61
+    },
+    {
+      "outcome": "returned",
+      "stonehouse": {
+        "n": 46,
+        "share_pct": 61.3,
+        "mean_epa": -0.12,
+        "total_epa": -5.65
+      },
+      "league": {
+        "n": 844,
+        "share_pct": 41.9,
+        "mean_epa": -0.01,
+        "total_epa": -8.96
+      },
+      "excess_epa": -5.31
+    },
+    {
+      "outcome": "downed/out of bounds",
+      "stonehouse": {
+        "n": 10,
+        "share_pct": 13.3,
+        "mean_epa": 0.17,
+        "total_epa": 1.67
+      },
+      "league": {
+        "n": 439,
+        "share_pct": 21.8,
+        "mean_epa": 0.15,
+        "total_epa": 63.76
+      },
+      "excess_epa": -0.7
+    }
+  ],
+  "gap_drivers": {
+    "Stonehouse": {
+      "punts": 75,
+      "return_rate_pct": 62.7,
+      "yds_per_return": 13.9,
+      "fair_catch_rate_pct": 12.0,
+      "touchback_rate_pct": 9.3,
+      "avg_yfog": 33.3,
+      "mean_punt_epa": -0.17,
+      "mean_punt_epa_ex_blocks": -0.07
+    },
+    "League": {
+      "punts": 2016,
+      "return_rate_pct": 42.2,
+      "yds_per_return": 10.1,
+      "fair_catch_rate_pct": 27.9,
+      "touchback_rate_pct": 7.6,
+      "avg_yfog": 34.6,
+      "mean_punt_epa": 0.03,
+      "mean_punt_epa_ex_blocks": 0.05
+    }
+  },
+  "test_vs_zero": {
+    "n": 75,
+    "mean_epa": -0.17,
+    "se_epa": 0.12,
+    "t": -1.39,
+    "p": 0.169,
+    "two_sided": true,
+    "note": "His mean punt EPA of -0.17 is not statistically distinguishable from an average punter at the 5% level (t = -1.39, p = 0.169, n = 75)."
+  }
+}

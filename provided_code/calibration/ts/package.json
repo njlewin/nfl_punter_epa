@@ -1,0 +1,11 @@
+{
+  "name": "calibration",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Calibration plots + binned statistics (BA.Binned_stats)",
+  "scripts": {
+    "test": "node tests/test_calibration.ts",
+    "check": "node check_calibration.ts",
+    "typecheck": "tsc --noEmit"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "seasons": [
+    2021,
+    2022
+  ],
+  "season_types": [
+    "REG",
+    "POST"
+  ],
+  "excluded_flags": [],
+  "seed": 226,
+  "n_train": 2240,
+  "n_test": 2241,
+  "models": [
+    "quadratic",
+    "cubic",
+    "quadratic_dome"
+  ],
+  "rmse": {
+    "quadratic": 0.8133400669454198,
+    "cubic": 0.8132022969690049,
+    "quadratic_dome": 0.8129088785103742
+  },
+  "pmatrix_note": "pmatrix[row][col] = one-sided p-value that COLUMN model beats ROW model",
+  "pmatrix": {
+    "quadratic": {
+      "quadratic": null,
+      "cubic": 0.3964358656048461,
+      "quadratic_dome": 0.31024570537953133
+    },
+    "cubic": {
+      "quadratic": 0.6035641343951539,
+      "cubic": null,
+      "quadratic_dome": 0.3864403764606418
+    },
+    "quadratic_dome": {
+      "quadratic": 0.6897542946204687,
+      "cubic": 0.6135596235393582,
+      "quadratic_dome": null
+    }
+  },
+  "lowest_rmse_model": "quadratic_dome",
+  "alpha": 0.05,
+  "winner": null
+}

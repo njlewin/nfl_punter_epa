@@ -1,0 +1,11 @@
+{
+  "name": "bayes",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Bayesian conjugate updates (BA.Bayes_normal / BA.Bayes_beta / BA.Bayes_beta_mv)",
+  "scripts": {
+    "test": "node tests/test_bayes.ts",
+    "check": "node check_bayes.ts",
+    "typecheck": "tsc --noEmit"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "generated": "2026-12-10T10:21:21",
+  "model": "quadratic",
+  "model_terms": [
+    "Constant",
+    "yfog",
+    "yfog2"
+  ],
+  "fit_seasons": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "files": [
+    {
+      "file": "punts_scored.csv",
+      "description": "Every regular-season punt with flags, ep_end, b(yfog) and punt EPA (EPA 3 dp)."
+    },
+    {
+      "file": "leaderboard.csv",
+      "description": "Punter-season leaderboard: punts, gross/net avg, inside-20, touchbacks, blocks, punt EPA; qualified and partial-season flags."
+    },
+    {
+      "file": "espn_reference.csv",
+      "description": "ESPN data check: our punts/gross/net vs ESPN per punter-season, sorted by largest absolute difference."
+    },
+    {
+      "file": "model_test.json",
+      "description": "Model test on 2021\u201322: single-split RMSEs/p-values (reference) and repeated-split pick counts; winner = most frequent pick."
+    },
+    {
+      "file": "final_model.json",
+      "description": "Chosen b(yfog) model refit on 2021\u201325: coefficients, SEs, p-values, R\u00b2, output block."
+    },
+    {
+      "file": "calibration_bins.csv",
+      "description": "Calibration of the final model: 10 equal-count bins, mean predicted vs actual ep_end, \u00b12 SE."
+    },
+    {
+      "file": "q1_stonehouse.json",
+      "description": "6a Stonehouse 2024: ranks, outcome breakdown, gap drivers, t-tests vs 0 (primary) and vs 2024 league mean."
+    },
+    {
+      "file": "q2_punter_seasons.csv",
+      "description": "6b qualifying punter-seasons 2021\u201326: n punts and mean punt EPA."
+    },
+    {
+      "file": "q2_year_pairs.csv",
+      "description": "6b season N vs N+1 mean punt EPA pairs (for the persistence scatter)."
+    },
+    {
+      "file": "q2_persistence.json",
+      "description": "6b persistence: pooled and 2025\u219226 correlation and regression slope of N+1 on N."
+    },
+    {
+      "file": "q2_variance_components.json",
+      "description": "6b variance components (mu0, sigma_d, sigma0, k, weight at 65), uncentered (primary) and season-centered."
+    },
+    {
+      "file": "q2_trade_ranking.csv",
+      "description": "6b trade ranking: shrunk 2021\u201326 career punt EPA for punters active in 2026 with >= MIN_PUNTS career punts."
+    },
+    {
+      "file": "q3_value_2026.csv",
+      "description": "6c value: points per 65 punts with 95% CI per punter, 2026 weeks 1\u201312 (partial season)."
+    },
+    {
+      "file": "q3_value_2026.json",
+      "description": "6c value: chart labels and summary (league average, n clearly above/below 0), 2026 weeks 1\u201312 (partial season)."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "model-test",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Paired Diebold-Mariano model comparison (BA.RMSE / BA.Model_test / BA.Model_score_test)",
+  "scripts": {
+    "test": "node tests/test_model_test.ts",
+    "check": "node check_model_test.ts",
+    "typecheck": "tsc --noEmit"
+  }
+}

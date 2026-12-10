@@ -1,0 +1,22 @@
+{
+  "flags": {
+    "is_blocked": "punt_blocked == 1 (kick_distance is 0)",
+    "is_retained": "end_flag == retained: kicking team kept the ball (muff recovered / return-team penalty)",
+    "is_pos_td": "end_flag == pos_td: kicking-team touchdown on the punt",
+    "is_ret_td": "end_flag == ret_td: return touchdown against (includes blocked-punt returns)",
+    "is_safety_against": "end_flag == safety_against: punting team gave up a safety",
+    "is_safety_for": "end_flag == safety_for: receiving team gave up a safety",
+    "is_end_of_half": "end_flag == end_of_half: punt ended the half (ep_end = 0)",
+    "is_replay": "end_flag == replay_flag: play negated by penalty",
+    "is_playoff": "season_type == POST",
+    "is_partial_season": "season == 2026 (weeks 1-12 only)",
+    "is_missing_punter_id": "punter_player_id is missing"
+  },
+  "fit_exclude_flags": [],
+  "metric_exclude_flags": [],
+  "traditional_exclude_flags": [],
+  "min_punts_full_season": 30,
+  "min_punts_partial_season": null,
+  "partial_season": 2026,
+  "multi_team_label": "slash"
+}
