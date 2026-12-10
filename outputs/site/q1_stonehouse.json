@@ -3,7 +3,7 @@
   "punter_player_id": "00-0037607",
   "min_punts": 30,
   "n_qualified": 30,
-  "summary": "In 2024 Ryan Stonehouse ranked 3 of 30 qualified punters in gross average (50.6 yds) but 30 of 30 in net average (38.6 yds) and 30 of 30 in punt EPA (-0.17 points per punt, -12.60 over the season).",
+  "summary": "In 2024 Ryan Stonehouse ranked 3 of 30 qualified punters in gross average (50.6 yds) but 30 of 30 in net average (38.6 yds) and 29 of 30 in punt EPA (-0.17 points per punt, -12.58 over the season).",
   "ranks": {
     "gross_avg": {
       "value_yds": 50.6,
@@ -14,10 +14,10 @@
       "rank": 30
     },
     "punt_epa": {
-      "value": -0.168,
-      "rank": 30
+      "value": -0.17,
+      "rank": 29
     },
-    "punt_epa_total": -12.597
+    "punt_epa_total": -12.576
   },
   "outcomes": [
     {
@@ -25,138 +25,138 @@
       "stonehouse": {
         "n": 2,
         "share_pct": 2.7,
-        "mean_epa": -3.656,
-        "total_epa": -7.312
+        "mean_epa": -3.646,
+        "total_epa": -7.292
       },
       "league": {
         "n": 12,
         "share_pct": 0.6,
-        "mean_epa": -3.39,
-        "total_epa": -40.681
+        "mean_epa": -3.381,
+        "total_epa": -40.573
       },
-      "excess_epa": -5.799
+      "excess_epa": -5.781
     },
     {
       "outcome": "return TD",
       "stonehouse": {
         "n": 1,
-        "share_pct": 1.3,
-        "mean_epa": -4.974,
-        "total_epa": -4.974
+        "share_pct": 1.4,
+        "mean_epa": -4.964,
+        "total_epa": -4.964
       },
       "league": {
         "n": 6,
         "share_pct": 0.3,
-        "mean_epa": -4.606,
-        "total_epa": -27.637
+        "mean_epa": -4.599,
+        "total_epa": -27.592
       },
-      "excess_epa": -3.946
+      "excess_epa": -3.936
     },
     {
       "outcome": "touchback",
       "stonehouse": {
-        "n": 7,
-        "share_pct": 9.3,
-        "mean_epa": -0.063,
-        "total_epa": -0.444
+        "n": 6,
+        "share_pct": 8.1,
+        "mean_epa": -0.17,
+        "total_epa": -1.02
       },
       "league": {
-        "n": 153,
-        "share_pct": 7.6,
-        "mean_epa": -0.109,
-        "total_epa": -16.698
+        "n": 148,
+        "share_pct": 7.4,
+        "mean_epa": -0.126,
+        "total_epa": -18.59
       },
-      "excess_epa": 0.177
+      "excess_epa": -0.328
     },
     {
       "outcome": "fair catch",
       "stonehouse": {
         "n": 9,
-        "share_pct": 12.0,
-        "mean_epa": 0.461,
-        "total_epa": 4.152
+        "share_pct": 12.2,
+        "mean_epa": 0.47,
+        "total_epa": 4.233
       },
       "league": {
-        "n": 562,
-        "share_pct": 27.9,
-        "mean_epa": 0.169,
-        "total_epa": 95.125
+        "n": 556,
+        "share_pct": 28.0,
+        "mean_epa": 0.171,
+        "total_epa": 95.064
       },
-      "excess_epa": 0.613
+      "excess_epa": 0.693
     },
     {
       "outcome": "returned",
       "stonehouse": {
         "n": 46,
-        "share_pct": 61.3,
-        "mean_epa": -0.123,
-        "total_epa": -5.659
+        "share_pct": 62.2,
+        "mean_epa": -0.114,
+        "total_epa": -5.248
       },
       "league": {
-        "n": 844,
-        "share_pct": 41.9,
-        "mean_epa": -0.012,
-        "total_epa": -10.446
+        "n": 835,
+        "share_pct": 42.0,
+        "mean_epa": -0.01,
+        "total_epa": -8.328
       },
-      "excess_epa": -5.27
+      "excess_epa": -4.938
     },
     {
       "outcome": "downed/out of bounds",
       "stonehouse": {
         "n": 10,
-        "share_pct": 13.3,
-        "mean_epa": 0.164,
-        "total_epa": 1.64
+        "share_pct": 13.5,
+        "mean_epa": 0.171,
+        "total_epa": 1.715
       },
       "league": {
-        "n": 439,
-        "share_pct": 21.8,
-        "mean_epa": 0.146,
-        "total_epa": 63.955
+        "n": 430,
+        "share_pct": 21.6,
+        "mean_epa": 0.145,
+        "total_epa": 62.136
       },
-      "excess_epa": -0.74
+      "excess_epa": -0.599
     }
   ],
   "gap_drivers": {
     "Stonehouse": {
-      "punts": 75,
-      "return_rate_pct": 62.7,
+      "punts": 74,
+      "return_rate_pct": 63.5,
       "yds_per_return": 13.9,
-      "fair_catch_rate_pct": 12.0,
-      "touchback_rate_pct": 9.3,
+      "fair_catch_rate_pct": 12.2,
+      "touchback_rate_pct": 8.1,
       "avg_yfog": 33.3,
-      "mean_punt_epa": -0.168,
-      "mean_punt_epa_ex_blocks": -0.072
+      "mean_punt_epa": -0.17,
+      "mean_punt_epa_ex_blocks": -0.073
     },
     "League": {
-      "punts": 2016,
-      "return_rate_pct": 42.2,
-      "yds_per_return": 10.1,
-      "fair_catch_rate_pct": 27.9,
-      "touchback_rate_pct": 7.6,
-      "avg_yfog": 34.6,
-      "mean_punt_epa": 0.032,
+      "punts": 1987,
+      "return_rate_pct": 42.3,
+      "yds_per_return": 10.2,
+      "fair_catch_rate_pct": 28.0,
+      "touchback_rate_pct": 7.4,
+      "avg_yfog": 34.5,
+      "mean_punt_epa": 0.031,
       "mean_punt_epa_ex_blocks": 0.052
     }
   },
   "primary_test": "test_vs_zero",
   "test_vs_zero": {
-    "n": 75,
-    "mean_epa": -0.168,
-    "se_epa": 0.122,
+    "n": 74,
+    "mean_epa": -0.17,
+    "se_epa": 0.123,
     "t": -1.38,
-    "p": 0.172,
+    "p": 0.171,
     "two_sided": true,
-    "note": "His mean punt EPA of -0.17 is not statistically distinguishable from an average punter at the 5% level (t = -1.38, p = 0.172, n = 75)."
+    "note": "His mean punt EPA of -0.17 is not statistically distinguishable from an average punter at the 5% level (t = -1.38, p = 0.171, n = 74)."
   },
   "test_vs_league_mean": {
-    "n": 75,
-    "mean_epa": -0.168,
-    "benchmark_epa": 0.032,
-    "se_epa": 0.122,
+    "n": 74,
+    "mean_epa": -0.17,
+    "benchmark_epa": 0.031,
+    "se_epa": 0.123,
     "t": -1.64,
-    "p": 0.105,
+    "p": 0.106,
     "two_sided": true,
-    "note": "Against the 2024 league mean (+0.03) instead of 0: t = -1.64, p = 0.105 (not significant at 5%)."
+    "note": "Against the 2024 league mean (+0.03) instead of 0: t = -1.64, p = 0.106 (not significant at 5%)."
   }
 }
