@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="4676ea6c-4695-496c-bcd3-b66892fd9554" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="4676ea6c-4695-496c-bcd3-b66892fd9554" name="Changes" comment="Adding qtr timing to punts_scored.csv">
+      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/notebooks/analysis.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/analysis.ipynb" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -57,6 +57,28 @@
       <option name="presentableId" value="Default" />
       <updated>1796834855981</updated>
     </task>
+    <task id="LOCAL-00001" summary="Edits">
+      <option name="closed" value="true" />
+      <created>1796928905674</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1796928905674</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Adding qtr timing to punts_scored.csv">
+      <option name="closed" value="true" />
+      <created>1796932247255</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1796932247255</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Edits" />
+    <MESSAGE value="Adding qtr timing to punts_scored.csv" />
+    <option name="LAST_COMMIT_MESSAGE" value="Adding qtr timing to punts_scored.csv" />
   </component>
 </project>
